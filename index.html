@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAM&BAK - خدمات التنظيف والصيانة المتكاملة</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3B0764;
+            --secondary: #6D28D9;
+            --accent: #C5A572;
+            --accent-hover: #B8965E;
+            --light: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-light: #666666;
+            --shadow: rgba(91, 33, 182, 0.10);
+            --shadow-lg: rgba(91, 33, 182, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #fff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            padding-inline: 20px;
+        }
+
+        /* =========================
+        NAVBAR - FIXED & SMALLER
+        ========================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 15px var(--shadow);
+            background-color: transparent;
+            backdrop-filter: blur(5px);
+		
+        }
+
+        .navbar.scrolled {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 3px 20px var(--shadow);
+            padding: 6px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            min-width: fit-content;
+        }
+
+        .logo {
+            width: clamp(100px, 12vw, 100px);
+            margin: 0;
+            height: auto;
+            transition: .3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.50);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            position: relative;
+            transition: .3s;
+            font-size: .9rem;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: -4px;
+            right: 0;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: .3s;
+        }
+
+        .lang-toggle:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 5px;
+        }
+
+        /* =========================
+        HERO - VIDEO BACKGROUND
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero-video-overlay {
+            position: absolute;
+            inset: 0;
+        
+            z-index: 1;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(197, 165, 114, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(109, 40, 217, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+            padding: 120px 30px 50px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.4);
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            line-height: 2;
+            max-width: 850px;
+            margin: 0 auto 40px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .cta-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(197, 165, 114, 0.4);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-feature-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .hero-feature-text {
+            font-size: 1rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* =========================
+        SECTION
+        ========================= */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: auto auto 50px;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* =========================
+        SERVICES
+        ========================= */
+
+        .services {
+            background: linear-gradient(135deg, #f7f7ff, #ffffff);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px var(--shadow-lg);
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .service-card li {
+            position: relative;
+            padding-inline-start: 22px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .service-card li::before {
+            content: "✓";
+            position: absolute;
+            inset-inline-start: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .read-more {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* =========================
+        PROJECTS
+        ========================= */
+
+        .projects-slider {
+            overflow: hidden;
+        }
+
+        .projects-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .project-slide {
+            min-width: 100%;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 35px var(--shadow);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-content h3 {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .project-content h4 {
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            width: fit-content;
+            background: var(--accent);
+            color: white;
+            padding: 12px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(197, 165, 114, 0.3);
+        }
+
+        .slider-nav {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .slider-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .slider-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* =========================
+        FAQ - IMPROVED ARABIC TEXT
+        ========================= */
+
+        .faq {
+            background: #fafaff;
+        }
+
+        .faq-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px var(--shadow);
+        }
+
+        .faq-question {
+            width: 100%;
+            border: none;
+            background: white;
+            padding: 20px 24px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            transition: .3s;
+        }
+
+        .faq-question:hover {
+            background: #f9f9ff;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 24px;
+            color: var(--text-light);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .faq-answer p {
+            line-height: 1.9;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 400px;
+            padding-bottom: 20px;
+            padding-top: 5px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            margin-inline-start: 15px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* =========================
+        CONTACT
+        ========================= */
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            opacity: .95;
+            line-height: 1.8;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.95;
+        }
+
+        .contact-item a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e6e6e6;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: var(--accent);
+            color: white;
+            padding: 14px;
+            border-radius: 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 165, 114, 0.3);
+        }
+
+        /* =========================
+        FOOTER
+        ========================= */
+
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 70px 0 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 35px;
+        }
+
+        .footer h3 {
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .footer p,
+        .footer a {
+            color: rgba(255, 255, 255, .85);
+            text-decoration: none;
+            line-height: 1.7;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .newsletter-form button {
+            border: none;
+            background: var(--accent);
+            color: white;
+            padding: 0 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent-hover);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .15);
+            font-size: 0.9rem;
+        }
+
+        /* =========================
+        WHATSAPP
+        ========================= */
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 26px;
+            z-index: 998;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, .4);
+            transition: .3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, .5);
+        }
+
+        body[dir="ltr"] .whatsapp-float {
+            right: auto;
+            left: 25px;
+        }
+
+        /* =========================
+        RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1200px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .nav-menu {
+                gap: 16px;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .project-card,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .project-content {
+                padding: 30px;
+            }
+
+            .project-image {
+                min-height: 280px;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 60px;
+                right: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px 20px;
+                transition: right 0.35s ease;
+                box-shadow: 0 10px 30px var(--shadow);
+                max-height: calc(100vh - 60px);
+                overflow-y: auto;
+            }
+
+            body[dir="ltr"] .nav-menu {
+                right: auto;
+                left: -100%;
+                transition: left 0.35s ease;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            body[dir="ltr"] .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 10px 0;
+                font-size: 1rem;
+            }
+
+            .lang-toggle {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .hero-features {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            section {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                padding-top: 140px;
+            }
+
+            .form-row,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .project-content {
+                padding: 25px 20px;
+            }
+
+            .contact-info {
+                padding: 28px 22px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .slider-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                margin-bottom: 12px;
+            }
+
+            .section-subtitle {
+                margin-bottom: 40px;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding-inline: 15px;
+            }
+
+            .logo {
+                width: 110px;
+            }
+
+            .navbar {
+                padding: 6px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .hero-content {
+                padding: 120px 20px 40px;
+            }
+
+            .service-card {
+                padding: 25px 20px;
+            }
+
+            .faq-question {
+                padding: 16px 18px;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                padding: 0 18px;
+            }
+
+            .faq-answer p {
+                font-size: 0.95rem;
+            }
+
+            .project-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            body[dir="ltr"] .whatsapp-float {
+                left: 20px;
+            }
+
+            .hero-feature-icon {
+                font-size: 2rem;
+            }
+
+            .hero-feature-text {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body dir="rtl">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+
+            <div class="logo-container">
+                <img src="./images/SAMANDBAK - Logo.png" class="logo" alt="SAM&BAK">
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="#services" class="nav-link" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+                <li><a href="#projects" class="nav-link" data-ar="المشاريع" data-en="Projects">المشاريع</a></li>
+                <li><a href="#faq" class="nav-link" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+                <li><a href="#contact" class="nav-link" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                <li><button class="lang-toggle" id="langToggle">English</button></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- HERO WITH VIDEO -->
+    <section class="hero" id="home">
+
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="./images/VIDEO-2026-05-09-18-50-08.mp4" type="video/mp4">
+                <!-- Fallback for browsers that don't support video -->
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-video-overlay"></div>
+            <div class="hero-pattern"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 data-ar="خدمات التنظيف الحديثة" data-en="Modern Cleaning Services">
+                خدمات التنظيف الحديثة
+            </h1>
+
+            <p class="hero-subtitle" data-ar="تأسست شركة سام أند باك في عام 2018، متخصصة في توفير الحلول الشاملة في مجالات التنظيف والصيانة والخدمات الكهربائية والميكانيكية." data-en="SAM&BAK was founded in 2018, specializing in providing comprehensive solutions in cleaning, maintenance, electrical and mechanical services.">
+                تأسست شركة سام أند باك في عام 2018، متخصصة في توفير الحلول الشاملة في مجالات
+                التنظيف والصيانة والخدمات الكهربائية والميكانيكية.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#contact" class="cta-btn cta-primary" data-ar="احصل على استشارة مجانية" data-en="Get Free Consultation">
+                    احصل على استشارة مجانية
+                </a>
+                <a href="#services" class="cta-btn cta-secondary" data-ar="استكشف خدماتنا" data-en="Explore Our Services">
+                    استكشف خدماتنا
+                </a>
+            </div>
+
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">⭐</div>
+                    <div class="hero-feature-text" data-ar="جودة عالية" data-en="High Quality">جودة عالية</div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">🚀</div>
+                    <div class="hero-feature-text" data-ar="خدمة سريعة" data-en="Fast Service">خدمة سريعة</div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">💼</div>
+                    <div class="hero-feature-text" data-ar="فريق محترف" data-en="Professional Team">فريق محترف</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+
+        <div class="container">
+
+            <h2 class="section-title" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2>
+
+            <p class="section-subtitle" data-ar="نقدم مجموعة متكاملة من الخدمات المتخصصة" data-en="We provide a comprehensive range of specialized services">
+                نقدم مجموعة متكاملة من الخدمات المتخصصة
+            </p>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3 data-ar="خدمات التنظيف" data-en="Cleaning Services">خدمات التنظيف</h3>
+
+                    <ul>
+                        <li data-ar="الأقسام الـ VIP والواجهات الزجاجية" data-en="VIP sections and glass facades">الأقسام الـ VIP والواجهات الزجاجية</li>
+                        <li data-ar="المساجد" data-en="Mosques">المساجد</li>
+                        <li data-ar="فرز النفايات" data-en="Waste sorting">فرز النفايات</li>
+                        <li data-ar="مواقف السيارات" data-en="Parking lots">مواقف السيارات</li>
+                    </ul>
+
+                    <a href="#" class="read-more" data-ar="اقرأ المزيد ←" data-en="Read more →">اقرأ المزيد ←</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3 data-ar="التشغيل والصيانة" data-en="Operation & Maintenance">التشغيل والصيانة</h3>
+
+                    <ul>
+                        <li data-ar="المضخات وأنظمة المياه" data-en="Pumps and water systems">المضخات وأنظمة المياه</li>
+                        <li data-ar="المسابح والحدائق" data-en="Pools and gardens">المسابح والحدائق</li>
+                        <li data-ar="أنظمة التكييف" data-en="Air conditioning systems">أنظمة التكييف</li>
+                        <li data-ar="الأنظمة المركزية" data-en="Central systems">الأنظمة المركزية</li>
+                    </ul>
+
+                    <a href="#" class="read-more" data-ar="اقرأ المزيد ←" data-en="Read more →">اقرأ المزيد ←</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3 data-ar="التموين والضيافة" data-en="Catering & Hospitality">التموين والضيافة</h3>
+
+                    <ul>
+                        <li data-ar="المستشفيات" data-en="Hospitals">المستشفيات</li>
+                        <li data-ar="المطارات" data-en="Airports">المطارات</li>
+                        <li data-ar="الفنادق" data-en="Hotels">الفنادق</li>
+                    </ul>
+
+                    <a href="#" class="read-more" data-ar="اقرأ المزيد ←" data-en="Read more →">اقرأ المزيد ←</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3 data-ar="خدمات الأمن" data-en="Security Services">خدمات الأمن</h3>
+
+                    <ul>
+                        <li data-ar="أمن المنشآت" data-en="Facility security">أمن المنشآت</li>
+                        <li data-ar="الأمن الإلكتروني" data-en="Electronic security">الأمن الإلكتروني</li>
+                        <li data-ar="الاستجابة للطوارئ" data-en="Emergency response">الاستجابة للطوارئ</li>
+                    </ul>
+
+                    <a href="#" class="read-more" data-ar="اقرأ المزيد ←" data-en="Read more →">اقرأ المزيد ←</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+
+        <div class="container">
+
+            <h2 class="section-title" data-ar="مشاريعنا" data-en="Our Projects">مشاريعنا</h2>
+
+            <p class="section-subtitle" data-ar="نفخر بتقديم خدماتنا في مشاريع متنوعة" data-en="We are proud to provide our services in various projects">
+                نفخر بتقديم خدماتنا في مشاريع متنوعة
+            </p>
+
+            <div class="projects-slider">
+
+                <div class="projects-track" id="projectsTrack">
+
+                    <div class="project-slide">
+                        <div class="project-card">
+
+                            <img class="project-image"
+                                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=85">
+
+                            <div class="project-content">
+                                <h3 data-ar="فعاليات الرياضات الإلكترونية" data-en="Esports Events">فعاليات الرياضات الإلكترونية</h3>
+                                <h4 data-ar="اتحاد الألعاب الإلكترونية 2023" data-en="Esports Federation 2023">اتحاد الألعاب الإلكترونية 2023</h4>
+
+                                <p data-ar="خدمات متكاملة خلال فعاليات اتحاد الألعاب الإلكترونية، شملت التنظيف والصيانة والإشراف الكامل." data-en="Comprehensive services during Esports Federation events, including cleaning, maintenance and full supervision.">
+                                    خدمات متكاملة خلال فعاليات اتحاد الألعاب الإلكترونية،
+                                    شملت التنظيف والصيانة والإشراف الكامل.
+                                </p>
+
+                                <a href="#" class="btn" data-ar="معرفة المزيد" data-en="Learn More">معرفة المزيد</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="project-slide">
+                        <div class="project-card">
+
+                            <img class="project-image"
+                                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=85">
+
+                            <div class="project-content">
+                                <h3 data-ar="صيانة المستشفيات" data-en="Hospital Maintenance">صيانة المستشفيات</h3>
+                                <h4 data-ar="المستشفى التخصصي" data-en="Specialized Hospital">المستشفى التخصصي</h4>
+
+                                <p data-ar="خدمات صيانة وتنظيف متخصصة للمستشفيات بأعلى معايير الجودة والسلامة." data-en="Specialized maintenance and cleaning services for hospitals with the highest quality and safety standards.">
+                                    خدمات صيانة وتنظيف متخصصة للمستشفيات بأعلى معايير الجودة والسلامة.
+                                </p>
+
+                                <a href="#" class="btn" data-ar="معرفة المزيد" data-en="Learn More">معرفة المزيد</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="slider-nav">
+                    <button class="slider-btn" id="prevBtn">←</button>
+                    <button class="slider-btn" id="nextBtn">→</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+
+        <div class="container">
+
+            <h2 class="section-title" data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</h2>
+
+            <p class="section-subtitle" data-ar="إجابات على أكثر الأسئلة شيوعاً" data-en="Answers to the most common questions">
+                إجابات على أكثر الأسئلة شيوعاً
+            </p>
+
+            <div class="faq-container">
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-ar="ما هي الخدمات التي تشملها خدمات التنظيف لديكم؟" data-en="What services are included in your cleaning services?">ما هي الخدمات التي تشملها خدمات التنظيف لديكم؟</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p data-ar="تشمل خدماتنا التنظيف الشامل للمنشآت والواجهات الزجاجية والمرافق العامة والمواقف وغيرها من الخدمات المتخصصة باستخدام أحدث المعدات والتقنيات." data-en="Our services include comprehensive cleaning of facilities, glass facades, public facilities, parking lots and other specialized services using the latest equipment and technologies.">
+                            تشمل خدماتنا التنظيف الشامل للمنشآت والواجهات الزجاجية
+                            والمرافق العامة والمواقف وغيرها من الخدمات المتخصصة باستخدام أحدث المعدات والتقنيات.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-ar="هل توفرون المعدات الخاصة بكم؟" data-en="Do you provide your own equipment?">هل توفرون المعدات الخاصة بكم؟</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p data-ar="نعم، نستخدم أحدث المعدات والتقنيات المتطورة في جميع خدماتنا لضمان أعلى مستوى من الجودة والكفاءة في العمل." data-en="Yes, we use the latest equipment and advanced technologies in all our services to ensure the highest level of quality and efficiency.">
+                            نعم، نستخدم أحدث المعدات والتقنيات المتطورة في جميع خدماتنا لضمان أعلى مستوى من الجودة والكفاءة في العمل.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span data-ar="كم المدة اللازمة لإتمام المشروع؟" data-en="How long does it take to complete the project?">كم المدة اللازمة لإتمام المشروع؟</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p data-ar="تختلف المدة حسب حجم المشروع ومتطلباته، ولكننا نلتزم بالمواعيد المتفق عليها مع الحرص على تقديم أفضل جودة ممكنة." data-en="The duration varies depending on the size and requirements of the project, but we are committed to agreed deadlines while ensuring the best possible quality.">
+                            تختلف المدة حسب حجم المشروع ومتطلباته، ولكننا نلتزم بالمواعيد المتفق عليها مع الحرص على تقديم أفضل جودة ممكنة.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+
+            <div class="contact-container">
+
+                <div class="contact-info">
+
+                    <h3 data-ar="نحن هنا لمساعدتك" data-en="We're Here to Help">نحن هنا لمساعدتك</h3>
+
+                    <p data-ar="هل لديك استفسار؟ تواصل معنا الآن للحصول على استشارة مجانية." data-en="Have a question? Contact us now for a free consultation.">
+                        هل لديك استفسار؟ تواصل معنا الآن للحصول على استشارة مجانية.
+                    </p>
+
+                    <div class="contact-item">
+                        <span>📍</span>
+
+                        <div>
+                            <h4 data-ar="الموقع" data-en="Location">الموقع</h4>
+                            <p data-ar="الدرعية - الرياض" data-en="Ad Diriyah - Riyadh">الدرعية - الرياض</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>📞</span>
+
+                        <div>
+                            <h4 data-ar="الهاتف" data-en="Phone">الهاتف</h4>
+                            <a href="tel:+966501913336">+966 50 191 3336</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>✉️</span>
+
+                        <div>
+                            <h4 data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</h4>
+                            <a href="mailto:info@samandbak.com">info@samandbak.com</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <form class="contact-form">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label data-ar="الاسم الأول" data-en="First Name">الاسم الأول</label>
+                            <input type="text" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-ar="اسم العائلة" data-en="Last Name">اسم العائلة</label>
+                            <input type="text" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-ar="الرسالة" data-en="Message">الرسالة</label>
+                        <textarea required></textarea>
+                    </div>
+
+                    <button class="submit-btn" type="submit" data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <h3 data-ar="عن سام أند باك" data-en="About SAM&BAK">عن سام أند باك</h3>
+
+                    <p data-ar="نقدم خدمات التنظيف والصيانة والخدمات الكهربائية والميكانيكية بأعلى معايير الجودة منذ عام 2018." data-en="We provide cleaning, maintenance, electrical and mechanical services with the highest quality standards since 2018.">
+                        نقدم خدمات التنظيف والصيانة والخدمات الكهربائية والميكانيكية
+                        بأعلى معايير الجودة منذ عام 2018.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 data-ar="الخدمات" data-en="Services">الخدمات</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="#services" data-ar="خدمات التنظيف" data-en="Cleaning Services">خدمات التنظيف</a></li>
+                        <li><a href="#services" data-ar="الصيانة" data-en="Maintenance">الصيانة</a></li>
+                        <li><a href="#services" data-ar="الأمن" data-en="Security">الأمن</a></li>
+                        <li><a href="#services" data-ar="التموين" data-en="Catering">التموين</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                        <li><a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a></li>
+                        <li><a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+                        <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 data-ar="النشرة الإخبارية" data-en="Newsletter">النشرة الإخبارية</h3>
+
+                    <p data-ar="اشترك للحصول على آخر التحديثات" data-en="Subscribe to get the latest updates">اشترك للحصول على آخر التحديثات</p>
+
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="البريد الإلكتروني">
+                        <button type="submit" data-ar="اشتراك" data-en="Subscribe">اشتراك</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 SAM&BAK. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/966501913336" class="whatsapp-float" target="_blank" rel="noopener">
+        💬
+    </a>
+
+    <script>
+
+        // Navbar Scroll
+        window.addEventListener("scroll", () => {
+            const navbar = document.getElementById("navbar");
+
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById("mobileMenuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        mobileBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("active");
+
+            mobileBtn.innerHTML =
+                navMenu.classList.contains("active")
+                    ? "✕"
+                    : "☰";
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileBtn.innerHTML = "☰";
+            });
+        });
+
+        // Project Slider
+        const track = document.getElementById("projectsTrack");
+        const projectSlides = document.querySelectorAll(".project-slide");
+
+        let currentProject = 0;
+
+        function updateProjectSlider() {
+            track.style.transform =
+                `translateX(${currentProject * -100}%)`;
+        }
+
+        document.getElementById("nextBtn")
+            .addEventListener("click", () => {
+
+                currentProject =
+                    (currentProject + 1) % projectSlides.length;
+
+                updateProjectSlider();
+            });
+
+        document.getElementById("prevBtn")
+            .addEventListener("click", () => {
+
+                currentProject =
+                    (currentProject - 1 + projectSlides.length)
+                    % projectSlides.length;
+
+                updateProjectSlider();
+            });
+
+        // FAQ
+        document.querySelectorAll(".faq-item")
+            .forEach(item => {
+
+                item.querySelector(".faq-question")
+                    .addEventListener("click", () => {
+
+                        // Close other FAQs
+                        document.querySelectorAll(".faq-item").forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.classList.remove("active");
+                            }
+                        });
+
+                        // Toggle current FAQ
+                        item.classList.toggle("active");
+
+                    });
+
+            });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        let currentLang = 'ar';
+
+        langToggle.addEventListener('click', () => {
+            const body = document.body;
+            const html = document.documentElement;
+
+            if (currentLang === 'ar') {
+                // Switch to English
+                currentLang = 'en';
+                body.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                langToggle.textContent = 'العربية';
+                
+                // Update all elements with data-en attribute
+                document.querySelectorAll('[data-en]').forEach(element => {
+                    element.textContent = element.getAttribute('data-en');
+                });
+            } else {
+                // Switch to Arabic
+                currentLang = 'ar';
+                body.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                langToggle.textContent = 'English';
+                
+                // Update all elements with data-ar attribute
+                document.querySelectorAll('[data-ar]').forEach(element => {
+                    element.textContent = element.getAttribute('data-ar');
+                });
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
